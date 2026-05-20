@@ -64,3 +64,33 @@ Submit Part A and Part B to NotebookLM. Track every successful submission with:
 Only export when both Part A and Part B are completed. Merge exported PDFs in Part order.
 
 If export times out, retry export only. Do not recreate notebooks or decks.
+
+## 7. Generate Speaker Script
+
+This is an optional but first-class delivery step. Run it after the final merged PDF exists, because the script must match the actual generated PPT pages, not only the original source note.
+
+Recommended input:
+
+- final merged PDF or extracted page text
+- `source_profile.json`
+- `ppt_type`, `target_audience`, and `student_grade`
+- a speaker-script style library for the selected domain
+
+Required output:
+
+```text
+final_output/
+  note-a.pdf
+  note-a_speaker_script.txt
+  note-a_speaker_script.docx
+```
+
+Internal drafts such as `speaker_script_draft.md` may exist inside ignored run folders, but they must not be copied to the final delivery directory.
+
+Before delivery, validate the final plain-text script:
+
+```powershell
+ppthec validate-speaker-script runs/batch/final_output/note-a_speaker_script.txt
+```
+
+The final script must be teacher-ready. It must not contain prompt text, template names, markdown syntax, `fallback_artifacts`, `source_profile`, or other engineering metadata.

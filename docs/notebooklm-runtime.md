@@ -29,3 +29,4 @@ submit_min_interval_sec=10
 - `INVALID_ARGUMENT` during notebook creation: retry with a short safe title.
 - missing Part A/B: resubmit only the missing part.
 - export timeout: retry export only.
+- speaker script contains prompt/markdown/internal metadata: regenerate or clean the script; do not deliver it.

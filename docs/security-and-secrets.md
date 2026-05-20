@@ -27,3 +27,19 @@ If you need to share a bug report, redact:
 - artifact IDs
 - account email addresses
 - raw note titles if they are private
+
+## Speaker Script Delivery Hygiene
+
+Generated speaking scripts can also leak internal workflow state. Do not deliver scripts that contain:
+
+- prompt text or model instructions
+- template IDs
+- `source_profile`, `fallback_artifacts`, or run-folder names
+- markdown fences, markdown headings, or front matter
+- debug notes about audience classification or tone selection
+
+Run:
+
+```powershell
+ppthec validate-speaker-script path\to\speaker_script.txt
+```

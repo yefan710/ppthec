@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 
 from .pdf import collect_images, images_to_pdf, safe_stem
 from .security import scan_path
+from .speaker import validate_speaker_script
 
 
 def build_batch_requirements(library_type: str) -> str:
@@ -102,6 +103,17 @@ def scan_secrets(args: argparse.Namespace) -> int:
     return 2
 
 
+def validate_speaker(args: argparse.Namespace) -> int:
+    path = Path(args.path).expanduser().resolve()
+    findings = validate_speaker_script(path)
+    if not findings:
+        print(f"speaker script is deliverable-safe: {path}")
+        return 0
+    for finding in findings:
+        print(f"{path}:{finding.line_no}: {finding.reason}: {finding.snippet}")
+    return 2
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="PPTHEC sanitized PPT workflow helper")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -118,6 +130,10 @@ def main() -> int:
     scan = subparsers.add_parser("scan-secrets", help="Scan a folder for obvious secrets/local paths")
     scan.add_argument("path", nargs="?", default=".")
     scan.set_defaults(func=scan_secrets)
+
+    speaker = subparsers.add_parser("validate-speaker-script", help="Check that a generated speaker script is final-deliverable text")
+    speaker.add_argument("path")
+    speaker.set_defaults(func=validate_speaker)
 
     args = parser.parse_args()
     return int(args.func(args))

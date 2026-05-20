@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory=$true)][string]$NotebookLmRepo,
     [Parameter(Mandatory=$true)][string]$InputDir,
     [Parameter(Mandatory=$true)][string]$OutputDir,
-    [ValidateSet("jiaowu", "yihu")][string]$LibraryType = "jiaowu"
+    [ValidateSet("jiaowu", "yihu")][string]$LibraryType = "jiaowu",
+    [switch]$GenerateSpeakerScript
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,4 +29,13 @@ try {
 }
 finally {
     Pop-Location
+}
+
+if ($GenerateSpeakerScript) {
+    Get-ChildItem -Path $OutputDir -Filter "*_speaker_script.txt" -Recurse | ForEach-Object {
+        python -m ppthec.cli validate-speaker-script $_.FullName
+        if ($LASTEXITCODE -ne 0) {
+            throw "Speaker script validation failed: $($_.FullName)"
+        }
+    }
 }

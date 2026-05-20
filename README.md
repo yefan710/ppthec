@@ -3,7 +3,7 @@
 PPTHEC is a sanitized starter kit for a PPT production workflow:
 
 ```text
-source notes/images -> source_material.pdf -> prompt/library profile -> NotebookLM Part A/B slide decks -> exported PDFs -> merged PDF
+source notes/images -> source_material.pdf -> prompt/library profile -> NotebookLM Part A/B slide decks -> exported PDFs -> merged PDF -> optional speaker script
 ```
 
 This repository intentionally does **not** include private cookies, Google tokens, Chrome profiles, NotebookLM auth files, real Xiaohongshu note data, generated PPT/PDF outputs, or local machine paths.
@@ -13,6 +13,7 @@ This repository intentionally does **not** include private cookies, Google token
 - A clean input-pack builder that turns local note folders into NotebookLM-ready folders.
 - Example `jiaowu` and `yihu` prompt-library templates.
 - Runtime docs for NotebookLM, visual profiling, Part A/B generation, polling, export, and resume.
+- Speaker-script delivery rules and a validator that blocks prompt/markdown/internal-metadata leakage.
 - A secret scanner to reduce the chance of publishing private tokens or local paths.
 - Example PowerShell commands that users can adapt to their own NotebookLM automation code.
 
@@ -58,6 +59,12 @@ ppthec doctor
 6. Run your NotebookLM batch runner.
 
 This repo ships a generic example at `scripts/run_workflow.example.ps1`. You must point it to your own NotebookLM automation implementation.
+
+7. If your workflow also generates speaking scripts, validate the final deliverable text before copying it to the customer/teacher output folder:
+
+```powershell
+ppthec validate-speaker-script runs/demo/final_output/note-a_speaker_script.txt
+```
 
 ## Input Folder Contract
 

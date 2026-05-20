@@ -9,6 +9,7 @@ collector/exporter
   -> NotebookLM automation repo
   -> slide deck export
   -> merged PDF
+  -> optional speaker script
 ```
 
 ## Components
@@ -17,6 +18,7 @@ collector/exporter
 - Input builder: converts note folders to `source_material.pdf` plus `batch_requirements.txt`.
 - Prompt library: `templates/jiaowu` and `templates/yihu` define scenario boundaries.
 - NotebookLM runner: external automation that creates notebooks, uploads source PDFs, submits Part A/B prompts, polls, exports, and merges.
+- Speaker-script generator: optional post-PDF step that writes teacher-ready scripts and must pass `validate-speaker-script` before delivery.
 - State directory: local `runs/`, ignored by git.
 
 ## Why This Repo Is Not a Full Clone
